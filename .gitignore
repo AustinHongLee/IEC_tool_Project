@@ -41,7 +41,6 @@ TestResult*/
 # frontend/Kiosk.Wpf/appsettings.Development.json
 
 # Generated assets
-frontend/Kiosk.Wpf/Assets/Images/app.ico
 
 # OS
 Thumbs.db
