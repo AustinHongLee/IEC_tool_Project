@@ -1,0 +1,8 @@
+<Page x:Class="Kiosk.Wpf.Pages.HistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="歷史紀錄">
+  <Grid Margin="10">
+    <TextBlock Text="歷史紀錄（預留）"/>
+  </Grid>
+</Page>
