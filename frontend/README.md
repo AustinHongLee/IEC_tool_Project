@@ -25,7 +25,7 @@ dotnet run --project .\Kiosk.Wpf\Kiosk.Wpf.csproj
 <TextBox Style="{StaticResource AppTextField}" Tag="輸入內容" />
 <PasswordBox Style="{StaticResource AppPasswordField}" Tag="輸入密碼"
 						 utils:PasswordBoxHelper.BindPassword="True"
-						 utils:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay}}" />
+			 utils:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay}" />
 ```
 
 注意：WPF 無內建 PlaceholderText，請使用 `Tag` 或 `HintAssist.Hint`。
