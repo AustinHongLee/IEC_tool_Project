@@ -1,0 +1,41 @@
+<Page x:Class="Kiosk.Wpf.Pages.MainShell"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="主介面">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="48"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Border Background="#2F3C4C" Grid.Row="0">
+      <DockPanel Margin="10" VerticalAlignment="Center">
+        <TextBlock Text="Kiosk System" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+          <StackPanel.Resources>
+            <Style TargetType="FrameworkElement">
+              <Setter Property="Margin" Value="6,0,0,0"/>
+            </Style>
+          </StackPanel.Resources>
+          <TextBlock Text="使用者：" Foreground="White"/>
+          <TextBlock Text="{Binding CurrentUser}" Foreground="White"/>
+          <Button Content="登出" Command="{Binding LogoutCommand}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="220"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="#F1F3F6">
+        <StackPanel Margin="10" >
+          <TextBlock Text="功能選單" FontWeight="SemiBold" Margin="0 0 0 8"/>
+          <Button Content="管配件需求" Margin="0 4 0 0" Command="{Binding NavigateFittingsCommand}"/>
+          <Button Content="材料查詢" Margin="0 4 0 0" Command="{Binding NavigateMaterialCommand}"/>
+          <Button Content="歷史紀錄" Margin="0 4 0 0" Command="{Binding NavigateHistoryCommand}"/>
+        </StackPanel>
+      </Border>
+      <Frame x:Name="ContentFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+    </Grid>
+  </Grid>
+</Page>
