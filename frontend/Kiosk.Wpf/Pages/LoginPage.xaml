@@ -4,7 +4,6 @@
       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
       xmlns:utils="clr-namespace:Kiosk.Wpf.Utils"
       Title="登入">
-  
   <Grid Background="#F7F8FA">
     <Border CornerRadius="12" Background="White" Padding="24" Width="420" Height="320" HorizontalAlignment="Center" VerticalAlignment="Center">
       <Grid>

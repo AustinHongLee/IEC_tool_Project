@@ -1,6 +1,6 @@
 <Window x:Class="Kiosk.Wpf.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Kiosk" Height="450" Width="800"
     Icon="Assets/Images/app.ico">
     <Frame NavigationUIVisibility="Hidden"/>

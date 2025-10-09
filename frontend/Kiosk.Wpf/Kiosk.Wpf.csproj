@@ -4,8 +4,8 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWPF>true</UseWPF>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>Assets\Images\app.ico</ApplicationIcon>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <ApplicationIcon>Assets\Images\app.ico</ApplicationIcon>
     <ApplicationManifest>App.manifest</ApplicationManifest>
   </PropertyGroup>
   <ItemGroup>
@@ -23,7 +23,6 @@
   <ItemGroup>
     <Resource Include="Assets\Images\**\*.*" />
   </ItemGroup>
-
   <ItemGroup>
     <Page Update="Pages/LoginPage.xaml">
       <Generator>MSBuild:Compile</Generator>

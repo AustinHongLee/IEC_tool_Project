@@ -40,8 +40,6 @@ TestResult*/
 # App settings (optional)
 # frontend/Kiosk.Wpf/appsettings.Development.json
 
-# Generated assets
-
 # OS
 Thumbs.db
 Desktop.ini
