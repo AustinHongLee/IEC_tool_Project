@@ -1,47 +1,100 @@
-# WPF + FastAPI 最小骨架
+# IEC Tool Project — WPF (Material 3) + FastAPI
 
-這個專案提供一個最小可跑的前後端架構：
-- 前端：C# WPF (.NET 8)
-- 後端：Python FastAPI (uvicorn)
+這是一個前後端分離的 Windows 桌面應用：
+- 前端：C# WPF (.NET 8)、MaterialDesignThemes v5（使用 MD3）
+- 後端：Python FastAPI（Uvicorn）
 
-## 資料夾結構
+## 目錄結構
 
 - `frontend/Kiosk.Wpf/` WPF 專案
+	- `Assets/Images/` 放置圖片資產（logo.png、app.ico 等）
+	- `tools/png_to_ico.py` PNG 轉多尺寸 ICO 的小工具
 - `backend/app/` FastAPI 應用
-- `.vscode/launch.json` 一鍵同時啟動前後端（複合啟動）
+- `.vscode/` 啟動/工作設定（可選）
 
 ## 需求
-- Windows、.NET SDK 8 或以上
-- Python 3.10+ 並可使用 venv
+- Windows 10/11
+- .NET SDK 8+
+- Python 3.10+
 
-## 第一次安裝
+## 快速開始
 
+1) 後端（首次）
 ```powershell
-# 建立並啟用虛擬環境（建議）
-$env:VIRTUAL_ENV=""; python -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 安裝後端依賴
 pip install -e ./backend
-pip install fastapi uvicorn[standard] pydantic
-
-# 第一次建置前端
-msbuild /t:restore
+pip install fastapi uvicorn[standard]
 ```
 
-## 啟動
-
-在 VS Code 的「執行與偵錯」選擇「Run Frontend + Backend」即可。
-或手動：
-
+2) 啟動後端
 ```powershell
-# 後端（在 backend 資料夾）
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-
-# 前端（專案根目錄）
-dotnet run --project ./frontend/Kiosk.Wpf/Kiosk.Wpf.csproj
 ```
 
-## API
-- GET `http://127.0.0.1:8000/menu` 取得三筆飲品
-- POST `http://127.0.0.1:8000/orders` 建立訂單，回傳 `order_id` 與 `total`
+3) 前端建置與執行
+```powershell
+dotnet build .\frontend\Kiosk.Wpf\Kiosk.Wpf.csproj -c Debug
+dotnet run --project .\frontend\Kiosk.Wpf\Kiosk.Wpf.csproj
+```
+
+## 前端主題與全域樣式（MD3 + iOS 風格）
+
+App.xaml 已定義以下全域樣式鍵，供所有頁面共用：
+- `AppFilledButton`：實心主色按鈕（藍底白字）
+- `AppTonalButton`：淺藍底主題色文字
+- `AppOutlinedButton`：透明底藍色描邊
+- `AppTextField`：圓角文字框（MinHeight=40、Padding 已做右移、Hover 陰影、Focus 主色高亮、Tag 為 placeholder）
+- `AppPasswordField`：圓角密碼框（同上，支援 Tag placeholder 與 PasswordBoxHelper 雙向綁定）
+
+使用方式（XAML）：
+```xml
+<Button Style="{StaticResource AppFilledButton}" Content="登入" />
+<TextBox Style="{StaticResource AppTextField}" Tag="輸入帳號" />
+<PasswordBox Style="{StaticResource AppPasswordField}" Tag="輸入密碼"
+						 utils:PasswordBoxHelper.BindPassword="True"
+						 utils:PasswordBoxHelper.BoundPassword="{Binding Password, Mode=TwoWay}" />
+```
+
+提示：WPF 原生沒有 `PlaceholderText`，可使用 `Tag` 或 MaterialDesign 的 `HintAssist.Hint` 實現占位提示。
+
+## 圖片與圖示
+
+- 請將圖片放於：`frontend/Kiosk.Wpf/Assets/Images/`
+- 應用程式與視窗 Icon：`Assets/Images/app.ico`（已在 csproj 與 MainWindow 指定）
+- 介面左上角 Logo：`Assets/Images/logo.png`（已放於 MainShell 的頂部列）
+- Pack URI 範例：
+```xml
+Source="pack://application:,,,/Kiosk.Wpf;component/Assets/Images/logo.png"
+```
+
+### PNG 轉 ICO（多尺寸）
+```powershell
+# 需要 Pillow（已於後端 venv 安裝）
+& .\backend\.venv\Scripts\python.exe .\frontend\Kiosk.Wpf\tools\png_to_ico.py ^
+	.\frontend\Kiosk.Wpf\Assets\Images\logo.png ^
+	.\frontend\Kiosk.Wpf\Assets\Images\app.ico
+```
+工具會輸出 16〜256px 多尺寸 ICO，適合 Windows 標題列與工作列顯示。
+
+## 後端 API（示例）
+- GET `http://127.0.0.1:8000/menu`
+- POST `http://127.0.0.1:8000/orders`
+- POST `http://127.0.0.1:8000/auth/login`
+
+## 設定（BaseUrl）
+
+前端 API BaseUrl 解析順序：
+1) 環境變數 `KIOSK_API_BASE_URL`（建議跨環境使用）
+2) `appsettings.Development.json`（支援在執行目錄或 AppBase 目錄）
+3) 預設 `http://127.0.0.1:8000`
+
+## 疑難排解
+
+- 無法建置：如果 `Kiosk.Wpf.exe` 正在執行，請先關閉再建置（避免檔案鎖定）。
+- 後端連線被拒：請確認 FastAPI 已啟動且 BaseUrl 指向正確位置；也可先設 `KIOSK_API_BASE_URL`。
+- 文字框位移：本專案已全域統一 MinHeight 與 Padding；若個別頁面仍有位移，可局部覆寫 Padding。
+
+---
+
+如需 CI/CD（GitHub Actions）或安裝套件（MSIX/Setup）範本，我可以再幫你加上對應工作流程與指引。
