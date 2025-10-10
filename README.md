@@ -98,3 +98,55 @@ Source="pack://application:,,,/Kiosk.Wpf;component/Assets/Images/logo.png"
 ---
 
 如需 CI/CD（GitHub Actions）或安裝套件（MSIX/Setup）範本，我可以再幫你加上對應工作流程與指引。
+
+## 一鍵啟動（給同事用，免 VS Code）
+
+1) 啟動後端（首次會自動建立 .venv 並安裝套件）
+
+```powershell
+./start_backend.ps1
+```
+
+可選參數：
+- 指定主機/埠：
+
+```powershell
+$env:API_HOST = "0.0.0.0"; $env:API_PORT = 9000; ./start_backend.ps1
+```
+
+- 關閉熱重載（更省資源）：
+
+```powershell
+./start_backend.ps1 -NoReload
+```
+
+2) 啟動前端
+
+```powershell
+./start_frontend.ps1
+```
+
+找不到 EXE 時會自動建置；或用 `-Rebuild` 強制重建：
+
+```powershell
+./start_frontend.ps1 -Rebuild
+```
+
+或 Windows 檔案總管直接雙擊：
+- `start_backend.bat`（啟動後端）
+- `start_frontend.bat`（啟動前端）
+- `start_all.bat`（同時開兩個視窗啟動後端+前端）
+
+## 設定與相容性
+
+- 前端 API BaseUrl：`frontend/Kiosk.Wpf/appsettings.Development.json`（預設 http://127.0.0.1:8000）。
+- 後端環境變數：`API_HOST`、`API_PORT`、`API_RELOAD`（已支援以環境變數覆寫）。
+- VS Code 使用工作區的 `.venv`（可攜），啟動前會自動安裝套件。
+- 若電腦沒有 `python` 指令但有 `py` 啟動器，也可自動使用。
+
+## 常見問題（給電腦小白）
+
+- 沒裝 Python：請安裝 Python 3.x 或從 Microsoft Store 啟用 Python/py；再執行腳本即可。
+- 公司代理導致 pip 下載失敗：請先建立 `.venv`，再設定內部 PyPI 鏡像（IT 可提供）後重新執行。
+- 8000 埠被占用：改 `API_PORT` 或把前端 BaseUrl 改成對應埠。
+- 看到「權限」或「腳本執行被封鎖」：用系統管理員 PowerShell 執行 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 後再試。

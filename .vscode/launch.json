@@ -12,6 +12,7 @@
       "type": "debugpy",
       "request": "launch",
       "preLaunchTask": "python-setup-backend",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
       "module": "uvicorn",
       "args": [
         "app.main:app",
