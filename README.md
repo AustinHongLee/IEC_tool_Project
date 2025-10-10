@@ -145,6 +145,13 @@ $env:API_HOST = "0.0.0.0"; $env:API_PORT = 9000; ./scripts/backend.ps1
 - VS Code 使用工作區的 `.venv`（可攜），啟動前會自動安裝套件。
 - 若電腦沒有 `python` 指令但有 `py` 啟動器，也可自動使用。
 
+### 局域網自動發現（LAN Service Discovery）
+
+- 後端在啟動時，會每 2 秒透過 UDP 廣播通告自身位址與埠（port 37020，payload 包含 service/host/port）。
+- 前端在啟動時，會短暫（預設 2 秒）聆聽廣播，若收到 `service=iec-tool-api`，即自動把 BaseUrl 設為 `host:port`（僅限本次行程）。
+- 建議多機使用時，後端以 `API_HOST=0.0.0.0` 方式啟動，並確認 Windows 防火牆允許 Python 的入站連線以及 UDP 廣播。
+- 若網段禁止廣播或跨子網，前端會退回既有設定（環境變數或 appsettings）。
+
 ## 常見問題（給電腦小白）
 
 - 沒裝 Python：請安裝 Python 3.x 或從 Microsoft Store 啟用 Python/py；再執行腳本即可。
