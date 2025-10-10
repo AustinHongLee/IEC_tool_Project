@@ -13,6 +13,7 @@ namespace Kiosk.Wpf.Pages
             vm.NavigateFittingsRequested += () => ContentFrame.Navigate(new FittingsRequestPage());
             vm.NavigateMaterialRequested += () => ContentFrame.Navigate(new MaterialSearchPage());
             vm.NavigateHistoryRequested += () => ContentFrame.Navigate(new HistoryPage());
+            vm.NavigateSettingsRequested += () => ContentFrame.Navigate(new SettingsPage());
             vm.LogoutRequested += () => NavigationService?.Navigate(new LoginPage());
             DataContext = vm;
             ContentFrame.Navigate(new FittingsRequestPage());

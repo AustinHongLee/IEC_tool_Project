@@ -49,8 +49,7 @@ namespace Kiosk.Wpf
         {
             try
             {
-                // Try to auto-discover backend via UDP beacon
-                TryDiscoverBackend(2000);
+                // 自動發現將由 ApiClientFactory 與 LoadingPage 負責
 
                 var nav = new NavigationWindow
                 {
@@ -74,33 +73,6 @@ namespace Kiosk.Wpf
             }
         }
 
-        private void TryDiscoverBackend(int timeoutMs)
-        {
-            try
-            {
-                using var udp = new UdpClient();
-                udp.EnableBroadcast = true;
-                udp.Client.Bind(new IPEndPoint(IPAddress.Any, 0));
-                var ep = new IPEndPoint(IPAddress.Any, 37020);
-
-                var task = udp.ReceiveAsync();
-                if (!task.Wait(timeoutMs)) return;
-                var result = task.Result;
-                var json = System.Text.Encoding.UTF8.GetString(result.Buffer);
-                var doc = JsonDocument.Parse(json);
-                if (doc.RootElement.TryGetProperty("service", out var s) && s.GetString() == "iec-tool-api")
-                {
-                    var host = doc.RootElement.GetProperty("host").GetString();
-                    var port = doc.RootElement.GetProperty("port").GetInt32();
-                    var url = $"http://{host}:{port}";
-                    // Set env for ApiClientFactory precedence
-                    Environment.SetEnvironmentVariable("KIOSK_API_BASE_URL", url, EnvironmentVariableTarget.Process);
-                }
-            }
-            catch
-            {
-                // ignore discovery errors; fallback to configured BaseUrl
-            }
-        }
+        // 已移除：啟動時的 UDP 發現避免未觀察 Task 例外
     }
 }

@@ -1,7 +1,8 @@
 param(
-    [string]$Host = $env:API_HOST,
-    [int]$Port = [int]($env:API_PORT),
-    [switch]$NoReload
+  [string]$Host = $env:API_HOST,
+  [int]$Port = [int]($env:API_PORT),
+  [switch]$NoReload,
+  [switch]$Public
 )
 
 if (-not $Host) { $Host = "127.0.0.1" }
@@ -21,6 +22,17 @@ try {
   $env:API_HOST = $Host
   $env:API_PORT = $Port
   if ($NoReload) { $env:API_RELOAD = "false" } else { $env:API_RELOAD = "true" }
+
+  if ($Public) {
+    $env:API_HOST = "0.0.0.0"
+    try {
+      # 開啟 Windows 防火牆埠（管理員權限才有效，失敗則忽略）
+      $ruleName = "Kiosk API ($Port)"
+      if (-not (Get-NetFirewallRule -DisplayName $ruleName -ErrorAction SilentlyContinue)) {
+        New-NetFirewallRule -DisplayName $ruleName -Direction Inbound -Action Allow -Protocol TCP -LocalPort $Port -ErrorAction SilentlyContinue | Out-Null
+      }
+    } catch {}
+  }
 
   Push-Location backend
   try {

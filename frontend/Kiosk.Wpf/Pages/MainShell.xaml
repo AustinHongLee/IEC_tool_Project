@@ -36,6 +36,7 @@
           <Button Style="{StaticResource AppTonalButton}" Content="管配件需求" Margin="0 4 0 0" Command="{Binding NavigateFittingsCommand}"/>
           <Button Style="{StaticResource AppTonalButton}" Content="材料查詢" Margin="0 4 0 0" Command="{Binding NavigateMaterialCommand}"/>
           <Button Style="{StaticResource AppTonalButton}" Content="歷史紀錄" Margin="0 4 0 0" Command="{Binding NavigateHistoryCommand}"/>
+          <Button Style="{StaticResource AppTonalButton}" Content="設定" Margin="0 4 0 0" Command="{Binding NavigateSettingsCommand}"/>
         </StackPanel>
       </Border>
       <Frame x:Name="ContentFrame" Grid.Column="1" NavigationUIVisibility="Hidden"/>

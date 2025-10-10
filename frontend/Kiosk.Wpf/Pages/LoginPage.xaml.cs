@@ -9,7 +9,7 @@ namespace Kiosk.Wpf.Pages
         {
             InitializeComponent();
             var vm = new LoginViewModel();
-            vm.LoginSucceeded += user => this.NavigationService?.Navigate(new MainShell(user));
+            vm.LoginSucceeded += user => this.NavigationService?.Navigate(new LoadingPage(user));
             this.DataContext = vm;
         }
     }
