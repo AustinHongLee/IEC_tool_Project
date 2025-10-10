@@ -1,0 +1,46 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.psess
+*.vsp
+*.vspx
+*.pidb
+*.svclog
+*.csproj.user
+**/*.cache
+**/*.ide/
+
+# VS Code
+.vscode/*.log
+.vscode/.ropeproject
+.history/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# WPF/.NET extra
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.mdb
+_ReSharper*/
+TestResult*/
+
+# App settings (optional)
+# frontend/Kiosk.Wpf/appsettings.Development.json
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store

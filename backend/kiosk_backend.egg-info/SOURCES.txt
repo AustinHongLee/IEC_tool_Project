@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/main.py
+app/api/__init__.py
+app/api/routes_auth.py
+app/api/routes_fittings.py
+app/api/routes_menu.py
+app/api/routes_orders.py
+kiosk_backend.egg-info/PKG-INFO
+kiosk_backend.egg-info/SOURCES.txt
+kiosk_backend.egg-info/dependency_links.txt
+kiosk_backend.egg-info/entry_points.txt
+kiosk_backend.egg-info/requires.txt
+kiosk_backend.egg-info/top_level.txt

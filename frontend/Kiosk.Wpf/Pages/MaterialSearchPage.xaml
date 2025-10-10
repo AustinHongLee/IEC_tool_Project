@@ -1,0 +1,8 @@
+<Page x:Class="Kiosk.Wpf.Pages.MaterialSearchPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="材料查詢">
+  <Grid Margin="10">
+    <TextBlock Text="材料查詢（預留）"/>
+  </Grid>
+</Page>
