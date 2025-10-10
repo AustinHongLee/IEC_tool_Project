@@ -11,6 +11,7 @@
       "name": "Run Backend (uvicorn)",
       "type": "debugpy",
       "request": "launch",
+      "preLaunchTask": "python-setup-backend",
       "module": "uvicorn",
       "args": [
         "app.main:app",

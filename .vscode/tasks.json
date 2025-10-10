@@ -2,6 +2,20 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "python-setup-backend",
+      "type": "shell",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (-not (Test-Path .venv)) { python -m venv .venv }; .\\.venv\\Scripts\\python -m pip install --upgrade pip setuptools wheel; .\\.venv\\Scripts\\python -m pip install -e backend"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "dotnet-build-wpf",
       "type": "shell",
       "command": "dotnet",

@@ -97,61 +97,6 @@
   <StackPanel Grid.Row="6" Grid.Column="1">
         <TextBlock Text="DwgNo"/>
   <TextBox Style="{StaticResource AppTextField}" Text="{Binding DwgNo, Mode=TwoWay}"/>
-=======
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Category, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Column="1">
-        <TextBlock Text="Std"/>
-  <ComboBox Height="28" ItemsSource="{Binding StdOptions}" SelectedItem="{Binding Std, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="1">
-        <TextBlock Text="EndType"/>
-  <ComboBox Height="28" ItemsSource="{Binding EndTypeOptions}" SelectedItem="{Binding EndType, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="7" Grid.Column="1">
-        <TextBlock Text="DN"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding DN, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="2">
-        <TextBlock Text="NPS (inch)"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding NPS, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="2" Grid.Column="1">
-        <TextBlock Text="Sch"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Sch, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="3">
-        <TextBlock Text="Thickness (mm)"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Thickness, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="3" Grid.Column="1">
-        <TextBlock Text="Material"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Material, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="4">
-        <TextBlock Text="Rating"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Rating, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="4" Grid.Column="1">
-        <TextBlock Text="Desc"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Desc, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="5">
-        <TextBlock Text="Qty"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Qty, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="5" Grid.Column="1">
-        <TextBlock Text="Site"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Site, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="6">
-        <TextBlock Text="LineNum"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding LineNum, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="6" Grid.Column="1">
-        <TextBlock Text="DwgNo"/>
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding DwgNo, Mode=TwoWay}"/>
->>>>>>> origin/main
       </StackPanel>
       <StackPanel Grid.Row="7">
         <TextBlock Text="NeededDate"/>
@@ -159,19 +104,11 @@
       </StackPanel>
       <StackPanel Grid.Row="7" Grid.Column="1">
         <TextBlock Text="Requester"/>
-<<<<<<< HEAD
   <TextBox Style="{StaticResource AppTextField}" Text="{Binding Requester, Mode=TwoWay}"/>
       </StackPanel>
       <StackPanel Grid.Row="8">
         <TextBlock Text="Priority"/>
         <ComboBox SelectedItem="{Binding Priority, Mode=TwoWay}">
-=======
-  <TextBox Height="28" Style="{StaticResource MaterialDesignOutlinedTextBox}" Text="{Binding Requester, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="8">
-        <TextBlock Text="Priority"/>
-        <ComboBox Height="28" SelectedItem="{Binding Priority, Mode=TwoWay}">
->>>>>>> origin/main
           <ComboBoxItem Content="Normal"/>
           <ComboBoxItem Content="Urgent"/>
         </ComboBox>
