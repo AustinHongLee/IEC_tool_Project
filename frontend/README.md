@@ -51,13 +51,35 @@ dotnet run --project .\Kiosk.Wpf\Kiosk.Wpf.csproj
 
 ## API BaseUrl 設定
 
-解析順序：
+解析順序（已支援自動化）：
+-1) `KIOSK_API_FORCE_BASE_URL`（UI 覆寫，Loading 畫面可直接輸入）
+-0.5) 上次成功的 BaseUrl（儲存在使用者目錄 LocalApplicationData/Kiosk.Wpf/config.json）
+0) 自動發現（UDP 廣播，由後端定期送出 beacon，約 0.8s 內嘗試一次）
 1) 環境變數 `KIOSK_API_BASE_URL`
 2) `appsettings.Development.json`（執行目錄或 AppBase）
 3) 預設 `http://127.0.0.1:8000`
 
+覆寫方式：
+- 直接用 PowerShell 設定（當前視窗有效）：
+	```powershell
+	$env:KIOSK_API_BASE_URL = "http://127.0.0.1:8000"
+	```
+- 使用 scripts/frontend.ps1 啟動並指定：
+	```powershell
+	.\scripts\frontend.ps1 -BaseUrl "http://127.0.0.1:8000"
+	```
+
+檢查目前生效的設定：
+- 執行輸出資料夾中是否有 `appsettings.Development.json`：`frontend/Kiosk.Wpf/bin/Debug/net8.0-windows/`
+- 環境變數是否設定：`[Environment]::GetEnvironmentVariable("KIOSK_API_BASE_URL", "Process")`
+
 ## 疑難排解
 
 - 編譯中出現檔案鎖定：請關閉正在執行的 `Kiosk.Wpf.exe`。
-- 無法連線後端：先啟動 FastAPI，或設定 `KIOSK_API_BASE_URL` 指向正確位址。
+- 無法連線後端：
+	- 先啟動 FastAPI（預設 127.0.0.1:8000）。
+	- 若要啟用自動發現，請確保後端已啟動（它會廣播 37020 埠的 beacon）。
+	- 若後端綁在 0.0.0.0 或其他主機，請用實際 IP（例如 `http://192.168.0.10:8000`）。
+	- 用 `-BaseUrl` 或環境變數覆寫，避免改動檔案。
+	- 也可以在 Loading 畫面直接輸入 BaseUrl 並「套用並重試」。
 - 輸入框對齊：可在個別頁面覆寫 Padding 或 MinHeight，以符合視覺需求。

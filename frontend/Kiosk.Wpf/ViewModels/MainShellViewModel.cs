@@ -12,11 +12,13 @@ namespace Kiosk.Wpf.ViewModels
         public RelayCommand NavigateMaterialCommand { get; }
         public RelayCommand NavigateHistoryCommand { get; }
         public RelayCommand LogoutCommand { get; }
+    public RelayCommand NavigateSettingsCommand { get; }
 
         public event System.Action? NavigateFittingsRequested;
         public event System.Action? NavigateMaterialRequested;
         public event System.Action? NavigateHistoryRequested;
         public event System.Action? LogoutRequested;
+    public event System.Action? NavigateSettingsRequested;
 
         public MainShellViewModel()
         {
@@ -24,6 +26,7 @@ namespace Kiosk.Wpf.ViewModels
             NavigateMaterialCommand = new RelayCommand(_ => NavigateMaterialRequested?.Invoke());
             NavigateHistoryCommand = new RelayCommand(_ => NavigateHistoryRequested?.Invoke());
             LogoutCommand = new RelayCommand(_ => { SessionManager.Instance.SignOut(); LogoutRequested?.Invoke(); });
+            NavigateSettingsCommand = new RelayCommand(_ => NavigateSettingsRequested?.Invoke());
         }
     }
 }

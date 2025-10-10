@@ -20,6 +20,17 @@
 
 ## 快速開始
 
+【極速上手（電腦小白模式）】
+
+- 直接雙擊 `scripts/beginner.bat`（或在 PowerShell 執行 `./scripts/beginner.ps1`）
+	- 會自動：建立 `.venv` → 安裝後端套件 → 建置前端 → 啟動後端與前端
+	- 可選參數：
+		- `-Public` 後端綁 0.0.0.0（跨機連線），並嘗試加入防火牆規則
+		- `-ForceBaseUrl http://127.0.0.1:8000` 在啟動前端前強制指定 BaseUrl（擁有最高優先序）
+	- 停止：雙擊 `scripts/stop.bat` 或 PowerShell 執行 `./scripts/stop.ps1`
+
+若要自行逐步操作，請依下方步驟：
+
 1) 後端（首次）
 ```powershell
 python -m venv .venv
@@ -86,9 +97,18 @@ Source="pack://application:,,,/Kiosk.Wpf;component/Assets/Images/logo.png"
 ## 設定（BaseUrl）
 
 前端 API BaseUrl 解析順序：
-1) 環境變數 `KIOSK_API_BASE_URL`（建議跨環境使用）
-2) `appsettings.Development.json`（支援在執行目錄或 AppBase 目錄）
-3) 預設 `http://127.0.0.1:8000`
+1) 環境變數 `KIOSK_API_FORCE_BASE_URL`（最高優先序，用於強制覆寫）
+2) 上次成功的 BaseUrl（自動記憶於 LocalAppData）
+3) 自動發現（UDP 廣播多伺服器收集，取最佳）
+4) 環境變數 `KIOSK_API_BASE_URL`
+5) `appsettings.Development.json`（支援在輸出目錄或 AppBase 目錄）
+6) 預設 `http://127.0.0.1:8000`
+
+其他相關設定（於 `frontend/Kiosk.Wpf/appsettings.Development.json` 調整）：
+- `Api.RetryCount`、`Api.RetryDelayMs`、`Api.DiscoveryTimeoutMs`
+- `Api.LocalCandidates`：本機常見候選（例如 `http://127.0.0.1:8000`、`http://localhost:8000`）
+
+前端提供「設定」頁：可查看/切換伺服器、重新掃描廣播、套用/清除覆寫、清除快取的最後已知 BaseUrl 等。
 
 ## 疑難排解
 
@@ -152,9 +172,49 @@ $env:API_HOST = "0.0.0.0"; $env:API_PORT = 9000; ./scripts/backend.ps1
 - 建議多機使用時，後端以 `API_HOST=0.0.0.0` 方式啟動，並確認 Windows 防火牆允許 Python 的入站連線以及 UDP 廣播。
 - 若網段禁止廣播或跨子網，前端會退回既有設定（環境變數或 appsettings）。
 
+後端也提供輕量健康檢查：`GET /healthz`，前端在 Loading 畫面會進行健康檢查與自動重試，若失敗可在畫面上輸入 BaseUrl 手動覆寫。
+
 ## 常見問題（給電腦小白）
 
 - 沒裝 Python：請安裝 Python 3.x 或從 Microsoft Store 啟用 Python/py；再執行腳本即可。
 - 公司代理導致 pip 下載失敗：請先建立 `.venv`，再設定內部 PyPI 鏡像（IT 可提供）後重新執行。
 - 8000 埠被占用：改 `API_PORT` 或把前端 BaseUrl 改成對應埠。
 - 看到「權限」或「腳本執行被封鎖」：用系統管理員 PowerShell 執行 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 後再試。
+
+## 上傳到 GitHub（推送到遠端倉庫）
+
+目標遠端：`https://github.com/AustinHongLee/IEC_tool_Project.git`
+
+1) 安裝 Git（若尚未安裝）
+	- 方式一：從官網安裝 https://git-scm.com/download/win
+	- 方式二（可選）：使用 Windows 套件管理
+
+```powershell
+winget install --id Git.Git -e --source winget
+```
+
+2) 初始化並推送（首次）
+
+```powershell
+cd C:\Users\USER\Downloads\IEC_tool_Project-main
+git init
+git checkout -b main
+git add .
+git commit -m "chore: initial import (WPF+FastAPI) with scripts and beginner launcher"
+git remote add origin https://github.com/AustinHongLee/IEC_tool_Project.git
+git push -u origin main
+```
+
+若遠端非空（已有提交），可先嘗試：
+
+```powershell
+git fetch origin
+git pull --rebase origin main
+git push -u origin main
+```
+
+或由你確認後採用強制推送（請謹慎）：
+
+```powershell
+git push -u origin main --force-with-lease
+```

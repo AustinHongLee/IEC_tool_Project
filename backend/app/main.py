@@ -23,6 +23,10 @@ app.include_router(orders_router)
 app.include_router(fittings_router)
 app.include_router(auth_router)
 
+@app.get("/healthz")
+async def healthz():
+    return {"status": "ok"}
+
 
 def run():
     import uvicorn
