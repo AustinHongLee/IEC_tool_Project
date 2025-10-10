@@ -11,6 +11,7 @@
 	- `tools/png_to_ico.py` PNG 轉多尺寸 ICO 的小工具
 - `backend/app/` FastAPI 應用
 - `.vscode/` 啟動/工作設定（可選）
+- `scripts/` 啟動腳本（集中管理）
 
 ## 需求
 - Windows 10/11
@@ -104,38 +105,38 @@ Source="pack://application:,,,/Kiosk.Wpf;component/Assets/Images/logo.png"
 1) 啟動後端（首次會自動建立 .venv 並安裝套件）
 
 ```powershell
-./start_backend.ps1
+./scripts/backend.ps1
 ```
 
 可選參數：
 - 指定主機/埠：
 
 ```powershell
-$env:API_HOST = "0.0.0.0"; $env:API_PORT = 9000; ./start_backend.ps1
+$env:API_HOST = "0.0.0.0"; $env:API_PORT = 9000; ./scripts/backend.ps1
 ```
 
 - 關閉熱重載（更省資源）：
 
 ```powershell
-./start_backend.ps1 -NoReload
+./scripts/backend.ps1 -NoReload
 ```
 
 2) 啟動前端
 
 ```powershell
-./start_frontend.ps1
+./scripts/frontend.ps1
 ```
 
 找不到 EXE 時會自動建置；或用 `-Rebuild` 強制重建：
 
 ```powershell
-./start_frontend.ps1 -Rebuild
+./scripts/frontend.ps1 -Rebuild
 ```
 
-或 Windows 檔案總管直接雙擊：
-- `start_backend.bat`（啟動後端）
-- `start_frontend.bat`（啟動前端）
-- `start_all.bat`（同時開兩個視窗啟動後端+前端）
+或 Windows 檔案總管直接雙擊（位於 scripts/）：
+- `scripts/backend.bat`（啟動後端）
+- `scripts/frontend.bat`（啟動前端）
+- `scripts/all.bat`（同時開兩個視窗啟動後端+前端）
 
 ## 設定與相容性
 
