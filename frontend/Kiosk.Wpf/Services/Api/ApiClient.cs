@@ -43,6 +43,20 @@ namespace Kiosk.Wpf.Services.Api
             return catalog ?? new FittingCatalogItem();
         }
 
+        public async Task<FittingDictionary> GetFittingDictionaryAsync()
+        {
+            var dict = await _http.GetFromJsonAsync<FittingDictionary>("/fittings/dictionary");
+            return dict ?? new FittingDictionary();
+        }
+
+        public async Task<ComputeResponse> ComputeFittingAsync(string nps, string sch)
+        {
+            var resp = await _http.PostAsJsonAsync("/fittings/compute", new { nps, sch });
+            resp.EnsureSuccessStatusCode();
+            var data = await resp.Content.ReadFromJsonAsync<ComputeResponse>();
+            return data ?? new ComputeResponse();
+        }
+
         public async Task<FittingSubmitResponse> SubmitFittingRequestsAsync(IReadOnlyList<FittingRequestItem> items)
         {
             var req = new FittingSubmitRequest { items = items.ToArray() };

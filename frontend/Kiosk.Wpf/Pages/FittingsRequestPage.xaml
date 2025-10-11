@@ -3,128 +3,431 @@
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
   Title="管配件需求">
-  <Grid Margin="10">
+  <Grid Margin="16">
+    <Grid.Resources>
+      <Style TargetType="Control" x:Key="ErrorOnInvalid">
+        <Style.Triggers>
+          <Trigger Property="Validation.HasError" Value="True">
+            <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
+            <Setter Property="BorderBrush" Value="Red"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+      <Style TargetType="ComboBox" x:Key="UnifiedCombo" BasedOn="{StaticResource ErrorOnInvalid}">
+        <Setter Property="MinHeight" Value="40"/>
+        <Setter Property="Margin" Value="0,4,0,12"/>
+      </Style>
+      <Style TargetType="TextBox" x:Key="UnifiedText" BasedOn="{StaticResource AppTextField}">
+        <Setter Property="MinHeight" Value="40"/>
+        <Setter Property="Margin" Value="0,4,0,12"/>
+      </Style>
+      <Style TargetType="DatePicker" x:Key="UnifiedDate">
+        <Setter Property="Margin" Value="0,4,0,12"/>
+      </Style>
+    </Grid.Resources>
+
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto"/>
-      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
     </Grid.RowDefinitions>
-    <!-- 上方 圖示區 -->
-  <StackPanel Orientation="Horizontal">
+
+    <!-- Step 1: Category selection bar -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+      <StackPanel.Style>
+        <Style TargetType="StackPanel">
+          <Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding Step}" Value="1">
+              <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </StackPanel.Style>
       <StackPanel.Resources>
         <Style TargetType="Button">
           <Setter Property="Margin" Value="0,0,6,0"/>
         </Style>
       </StackPanel.Resources>
-  <Button Style="{StaticResource AppTonalButton}" Content="Elbow" Command="{Binding SelectCategoryCommand}" CommandParameter="Elbow"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="TEE" Command="{Binding SelectCategoryCommand}" CommandParameter="TEE"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="Flange" Command="{Binding SelectCategoryCommand}" CommandParameter="Flange"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="Reducer" Command="{Binding SelectCategoryCommand}" CommandParameter="Reducer"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="Cap" Command="{Binding SelectCategoryCommand}" CommandParameter="Cap"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="Coupling" Command="{Binding SelectCategoryCommand}" CommandParameter="Coupling"/>
-    <Button Style="{StaticResource AppTonalButton}" Content="Valve" Command="{Binding SelectCategoryCommand}" CommandParameter="Valve"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Elbow" Command="{Binding SelectCategoryCommand}" CommandParameter="Elbow"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Tee" Command="{Binding SelectCategoryCommand}" CommandParameter="Tee"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Reducer" Command="{Binding SelectCategoryCommand}" CommandParameter="Reducer"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Flange" Command="{Binding SelectCategoryCommand}" CommandParameter="Flange"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Cap" Command="{Binding SelectCategoryCommand}" CommandParameter="Cap"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Coupling" Command="{Binding SelectCategoryCommand}" CommandParameter="Coupling"/>
+      <Button Style="{StaticResource AppTonalButton}" Content="Valve" Command="{Binding SelectCategoryCommand}" CommandParameter="Valve"/>
     </StackPanel>
 
-    <!-- 中間 表單區 -->
+    <!-- Step 2: Type selection (visible when Step==2) -->
+    <GroupBox Grid.Row="1" Header="Type">
+      <GroupBox.Style>
+        <Style TargetType="GroupBox">
+          <Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding Step}" Value="2">
+              <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </GroupBox.Style>
+      <StackPanel Margin="8,4,8,0">
+        <!-- Elbow type -->
+        <StackPanel>
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Elbow">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <WrapPanel>
+            <StackPanel Width="220" Margin="0,0,16,0">
+              <TextBlock Text="Elbow Angle"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ElbowAngleOptions}" SelectedItem="{Binding ElbowAngle, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Width="220">
+              <TextBlock Text="Elbow Radius"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ElbowRadiusOptions}" SelectedItem="{Binding ElbowRadius, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+          </WrapPanel>
+        </StackPanel>
+
+        <!-- Tee type -->
+        <StackPanel>
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Tee">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Tee Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding TeeTypeOptions}" SelectedItem="{Binding TeeType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+
+        <!-- Reducer type -->
+        <StackPanel>
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Reducer">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Reducer Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ReducerTypeOptions}" SelectedItem="{Binding ReducerType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+
+        <!-- Flange type -->
+        <StackPanel>
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Flange">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Flange Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding FlangeTypeOptions}" SelectedItem="{Binding FlangeType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+        </StackPanel>
+      </StackPanel>
+    </GroupBox>
+
+    <!-- Step 3: Details (visible when Step==3) -->
     <Grid Grid.Row="1">
+      <Grid.Style>
+        <Style TargetType="Grid">
+          <Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding Step}" Value="3">
+              <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </Grid.Style>
       <Grid.ColumnDefinitions>
-        <ColumnDefinition Width="*"/>
-        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="2*"/>
+        <ColumnDefinition Width="3*"/>
       </Grid.ColumnDefinitions>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
         <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
-        <RowDefinition Height="Auto"/>
       </Grid.RowDefinitions>
-      <StackPanel>
-        <TextBlock Text="Category"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Category, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Column="1">
-        <TextBlock Text="Std"/>
-        <ComboBox ItemsSource="{Binding StdOptions}" SelectedItem="{Binding Std, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="1">
-        <TextBlock Text="EndType"/>
-        <ComboBox ItemsSource="{Binding EndTypeOptions}" SelectedItem="{Binding EndType, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="1" Grid.Column="1">
-        <TextBlock Text="DN"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding DN, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="2">
-        <TextBlock Text="NPS (inch)"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding NPS, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="2" Grid.Column="1">
-        <TextBlock Text="Sch"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Sch, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="3">
-        <TextBlock Text="Thickness (mm)"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Thickness, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="3" Grid.Column="1">
-        <TextBlock Text="Material"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Material, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="4">
-        <TextBlock Text="Rating"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Rating, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="4" Grid.Column="1">
-        <TextBlock Text="Desc"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Desc, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="5">
-        <TextBlock Text="Qty"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Qty, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="5" Grid.Column="1">
-        <TextBlock Text="Site"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Site, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="6">
-        <TextBlock Text="LineNum"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding LineNum, Mode=TwoWay}"/>
-      </StackPanel>
-  <StackPanel Grid.Row="6" Grid.Column="1">
-        <TextBlock Text="DwgNo"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding DwgNo, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="7">
-        <TextBlock Text="NeededDate"/>
-  <DatePicker SelectedDate="{Binding NeededDate, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="7" Grid.Column="1">
-        <TextBlock Text="Requester"/>
-  <TextBox Style="{StaticResource AppTextField}" Text="{Binding Requester, Mode=TwoWay}"/>
-      </StackPanel>
-      <StackPanel Grid.Row="8">
-        <TextBlock Text="Priority"/>
-        <ComboBox SelectedItem="{Binding Priority, Mode=TwoWay}">
-          <ComboBoxItem Content="Normal"/>
-          <ComboBoxItem Content="Urgent"/>
-        </ComboBox>
-      </StackPanel>
-      <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-        <StackPanel.Resources>
-          <Style TargetType="Button">
-            <Setter Property="Margin" Value="6,0,0,0"/>
-          </Style>
-        </StackPanel.Resources>
-  <Button Style="{StaticResource AppOutlinedButton}" Content="加入需求" Command="{Binding AddToCartCommand}"/>
-  <Button Style="{StaticResource AppFilledButton}" Content="送出需求" Command="{Binding SubmitCommand}"/>
-      </StackPanel>
+
+      <!-- General -->
+      <GroupBox Header="General" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Category"/>
+            <TextBox Style="{StaticResource UnifiedText}" IsReadOnly="True" Text="{Binding Category}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Std"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding StdOptions}" SelectedItem="{Binding Std, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="EndType"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding EndTypeOptions}" SelectedItem="{Binding EndType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+        </Grid>
+      </GroupBox>
+
+      <!-- Size -->
+      <GroupBox Header="Size" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="DN"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding DNOptions}" Text="{Binding DN, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="NPS (inch)"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding NPSOptions}" Text="{Binding NPS, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Sch"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding SchOptions}" Text="{Binding Sch, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="3">
+            <TextBlock Text="Thickness (mm)"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding Thickness, Mode=TwoWay}"/>
+          </StackPanel>
+
+          <!-- Outlet (Tee/Reducer) -->
+          <Grid Grid.Row="1" Grid.ColumnSpan="4">
+            <Grid.Style>
+              <Style TargetType="Grid">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Tee">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding Category}" Value="Reducer">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Grid.Style>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Outlet DN"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding DNOptions}" Text="{Binding OutletDN, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="Outlet NPS"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding NPSOptions}" Text="{Binding OutletNPS, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="Outlet Sch"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding SchOptions}" Text="{Binding OutletSch, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="3">
+              <TextBlock Text="Outlet Thickness"/>
+              <TextBox Style="{StaticResource UnifiedText}" Text="{Binding OutletThickness, Mode=TwoWay}"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </GroupBox>
+
+      <!-- Category details (duplicate of type for review/edit) -->
+      <GroupBox Header="Category" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <StackPanel>
+          <StackPanel Margin="8,4,8,0">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Elbow">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <WrapPanel>
+            <StackPanel Width="220" Margin="0,0,16,0">
+              <TextBlock Text="Elbow Angle"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ElbowAngleOptions}" SelectedItem="{Binding ElbowAngle, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Width="220">
+              <TextBlock Text="Elbow Radius"/>
+              <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ElbowRadiusOptions}" SelectedItem="{Binding ElbowRadius, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+          </WrapPanel>
+          </StackPanel>
+
+          <StackPanel Margin="8,4,8,0">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Tee">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Tee Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding TeeTypeOptions}" SelectedItem="{Binding TeeType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+
+          <StackPanel Margin="8,4,8,0">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Reducer">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Reducer Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding ReducerTypeOptions}" SelectedItem="{Binding ReducerType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+
+          <StackPanel Margin="8,4,8,0">
+          <StackPanel.Style>
+            <Style TargetType="StackPanel">
+              <Setter Property="Visibility" Value="Collapsed"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Category}" Value="Flange">
+                  <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </StackPanel.Style>
+          <TextBlock Text="Flange Type"/>
+          <ComboBox Style="{StaticResource UnifiedCombo}" ItemsSource="{Binding FlangeTypeOptions}" SelectedItem="{Binding FlangeType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+        </StackPanel>
+      </GroupBox>
+
+      <!-- Other -->
+      <GroupBox Header="Other" Grid.Row="3" Grid.ColumnSpan="2">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Material"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding MaterialOptions}" Text="{Binding Material, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Rating"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding RatingOptions}" Text="{Binding Rating, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+              <ComboBox.Style>
+                <Style TargetType="ComboBox" BasedOn="{StaticResource UnifiedCombo}">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Category}" Value="Flange">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </ComboBox.Style>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Desc"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding Desc, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1">
+            <TextBlock Text="Qty"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding Qty, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1" Grid.Column="1">
+            <TextBlock Text="Site"/>
+            <ComboBox Style="{StaticResource UnifiedCombo}" IsEditable="True" ItemsSource="{Binding SiteOptions}" Text="{Binding Site, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <StackPanel.Resources>
+              <Style TargetType="Button">
+                <Setter Property="Margin" Value="6,0,0,0"/>
+              </Style>
+            </StackPanel.Resources>
+            <Button Style="{StaticResource AppTonalButton}" Content="上一步" Command="{Binding PrevStepCommand}"/>
+            <Button Style="{StaticResource AppOutlinedButton}" Content="加入需求" Command="{Binding AddToCartCommand}"/>
+            <Button Style="{StaticResource AppFilledButton}" Content="送出需求" Command="{Binding SubmitCommand}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2">
+            <TextBlock Text="LineNum"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding LineNum, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Grid.Column="1">
+            <TextBlock Text="DwgNo"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding DwgNo, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Grid.Column="2">
+            <TextBlock Text="NeededDate"/>
+            <DatePicker Style="{StaticResource UnifiedDate}" SelectedDate="{Binding NeededDate, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="3">
+            <TextBlock Text="Requester"/>
+            <TextBox Style="{StaticResource UnifiedText}" Text="{Binding Requester, Mode=TwoWay}"/>
+          </StackPanel>
+        </Grid>
+      </GroupBox>
     </Grid>
 
-    <!-- 下方 購物車列表區 -->
-    <DataGrid Grid.Row="2" ItemsSource="{Binding Cart}" AutoGenerateColumns="True"/>
+    <!-- Step nav bottom for Step 1 & 2 -->
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,8">
+      <StackPanel.Style>
+        <Style TargetType="StackPanel">
+          <Setter Property="Visibility" Value="Collapsed"/>
+          <Style.Triggers>
+            <DataTrigger Binding="{Binding Step}" Value="1">
+              <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Step}" Value="2">
+              <Setter Property="Visibility" Value="Visible"/>
+            </DataTrigger>
+          </Style.Triggers>
+        </Style>
+      </StackPanel.Style>
+      <Button Style="{StaticResource AppTonalButton}" Content="上一步" Command="{Binding PrevStepCommand}" Margin="0,0,8,0"/>
+      <Button Style="{StaticResource AppFilledButton}" Content="下一步" Command="{Binding NextStepCommand}"/>
+    </StackPanel>
+
+    <!-- Cart: moved to separate window; provide a button to open it -->
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,0,0">
+      <Button Style="{StaticResource AppTonalButton}" Content="開啟購物車" Command="{Binding OpenCartCommand}" MinHeight="36"/>
+    </StackPanel>
   </Grid>
 </Page>

@@ -120,6 +120,46 @@ Source="pack://application:,,,/Kiosk.Wpf;component/Assets/Images/logo.png"
 
 如需 CI/CD（GitHub Actions）或安裝套件（MSIX/Setup）範本，我可以再幫你加上對應工作流程與指引。
 
+## Fittings 字典與自動計算（新）
+
+- GET `/fittings/dictionary`
+	- 回傳可選清單（Std/EndType/DN/NPS/Sch、Materials/Ratings/Sites）以及類別選項：
+		- `fittingCategories`: Elbow/Tee/Reducer/Flange…
+		- `elbow_angles`、`elbow_radius`
+		- `tee_types`、`reducer_types`、`flange_types`
+	- 資料來源：`backend/app/config/fittings_config.json`（可自行維護或經由 API 更新）
+
+- PUT `/fittings/dictionary`
+	- 可部分更新任一區段（例如 materials、ratings、sites 或 thickness_table 等），變更會寫回 `backend/app/config/fittings_config.json`。
+
+- POST `/fittings/compute`
+	- 請求：`{ nps, sch }`（sch 支援別名 STD/XS/XXS）
+	- 回應：`{ thickness, dn }`
+
+前端流程：
+- 啟動時先載入本地預設，接著呼叫 GET `/fittings/dictionary` 覆蓋為後端清單。
+- 使用者變更 NPS 或 Sch 時，呼叫 POST `/fittings/compute` 取得 thickness（與 DN），若後端沒有對應或暫時不可用則退回本地查表。
+
+CSV 匯出：
+- 已加入類別相關欄位（例如 ElbowAngle/ElbowRadius、TeeType/ReducerType/FlangeType），以及 Tee/Reducer 的支線尺寸：OutletDN/OutletNPS/OutletSch/OutletThickness。
+
+## Fittings 頁面 UI（新：精簡 3 步驟 + 購物車獨立視窗）
+
+- 三步驟精簡流程（Wizard）：
+	1) Step 1 選擇 Category（Elbow/Tee/Reducer/Flange…）
+	2) Step 2 選擇對應的 Type（例如 Elbow 的 Angle/Radius、TeeType、ReducerType、FlangeType）
+	3) Step 3 填寫詳細欄位（General/Size/Category/Other），含 DN↔NPS 連動、Sch→厚度自動計算、Tee/Reducer 的 Outlet 欄位
+
+- 購物車移到獨立視窗：
+	- 主頁面右下角提供「開啟購物車」按鈕，點擊後以新視窗顯示清單，主頁面不再被表格擠壓。
+	- 視窗共用同一 ViewModel，清單與主頁面同步。
+	- 後續可在該視窗擴充「匯出 CSV / 刪除 / 清空」等功能（已預留 `ExportCartCommand` 綁定位置）。
+
+檔案對照：
+- `frontend/Kiosk.Wpf/Pages/FittingsRequestPage.xaml`：步驟佈局與「開啟購物車」按鈕
+- `frontend/Kiosk.Wpf/Windows/CartWindow.xaml`：購物車視窗（DataGrid）
+- `frontend/Kiosk.Wpf/ViewModels/FittingsRequestViewModel.cs`：`OpenCartCommand`、Step 導覽與驗證、字典與厚度計算
+
 ## 一鍵啟動（給同事用，免 VS Code）
 
 1) 啟動後端（首次會自動建立 .venv 並安裝套件）
