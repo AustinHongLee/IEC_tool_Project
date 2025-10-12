@@ -464,7 +464,7 @@ namespace Kiosk.Wpf.ViewModels
                     case nameof(Material):
                         return string.IsNullOrWhiteSpace(Material) ? "必填" : string.Empty;
                     case nameof(Rating):
-                        return string.IsNullOrWhiteSpace(Rating) ? "必填" : string.Empty;
+                        return Category == "Flange" && string.IsNullOrWhiteSpace(Rating) ? "必填" : string.Empty;
                     case nameof(Qty):
                         return Qty <= 0 ? "需 > 0" : string.Empty;
                     case nameof(Site):

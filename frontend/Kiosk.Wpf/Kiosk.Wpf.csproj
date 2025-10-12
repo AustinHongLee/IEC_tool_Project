@@ -63,6 +63,36 @@
     <Compile Update="Pages/HistoryPage.xaml.cs">
       <DependentUpon>HistoryPage.xaml</DependentUpon>
     </Compile>
+    
+    <!-- New split pages for Fittings flow -->
+    <Page Update="Pages/Fittings/FittingsShellPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Update="Pages/Fittings/FittingsShellPage.xaml.cs">
+      <DependentUpon>FittingsShellPage.xaml</DependentUpon>
+    </Compile>
+    <Page Update="Pages/Fittings/FittingsCategoryPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Update="Pages/Fittings/FittingsCategoryPage.xaml.cs">
+      <DependentUpon>FittingsCategoryPage.xaml</DependentUpon>
+    </Compile>
+    <Page Update="Pages/Fittings/FittingsTypePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Update="Pages/Fittings/FittingsTypePage.xaml.cs">
+      <DependentUpon>FittingsTypePage.xaml</DependentUpon>
+    </Compile>
+    <Page Update="Pages/Fittings/FittingsDetailsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Update="Pages/Fittings/FittingsDetailsPage.xaml.cs">
+      <DependentUpon>FittingsDetailsPage.xaml</DependentUpon>
+    </Compile>
   </ItemGroup>
   <!-- 讓建置更穩定：若設定 KIOSK_KILL_BEFORE_BUILD=true，就嘗試關閉正在執行的 Kiosk.Wpf.exe，避免檔案鎖定 -->
   <Target Name="KillRunningAppBeforeBuild" BeforeTargets="BeforeBuild" Condition=" '$(KIOSK_KILL_BEFORE_BUILD)' == 'true' Or '$(KIOSK_KILL_BEFORE_BUILD)' == '1' ">

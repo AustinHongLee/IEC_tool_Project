@@ -1,0 +1,297 @@
+<Page x:Class="Kiosk.Wpf.Pages.Fittings.FittingsDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="填寫明細">
+  <Page.Resources>
+    <!-- Generic error style -->
+    <Style x:Key="ErrorOnInvalid" TargetType="Control">
+      <Style.Triggers>
+        <Trigger Property="Validation.HasError" Value="True">
+          <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
+          <Setter Property="BorderBrush" Value="Red"/>
+          <Setter Property="BorderThickness" Value="1.5"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <!-- Implicit styles for inputs in this page -->
+    <Style TargetType="TextBox">
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="Margin" Value="0,4,0,12"/>
+      <Style.Triggers>
+        <Trigger Property="Validation.HasError" Value="True">
+          <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
+          <Setter Property="BorderBrush" Value="Red"/>
+          <Setter Property="BorderThickness" Value="1.5"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="ComboBox" BasedOn="{StaticResource ErrorOnInvalid}">
+      <Setter Property="MinHeight" Value="40"/>
+      <Setter Property="Margin" Value="0,4,0,12"/>
+      <Setter Property="IsTextSearchEnabled" Value="True"/>
+    </Style>
+    <Style TargetType="DatePicker">
+      <Setter Property="Margin" Value="0,4,0,12"/>
+    </Style>
+  </Page.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <Grid Margin="0,0,0,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="2*"/>
+        <ColumnDefinition Width="3*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <!-- General -->
+      <GroupBox Header="General" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Category"/>
+            <TextBox IsReadOnly="True" Text="{Binding Category}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Std"/>
+            <ComboBox ItemsSource="{Binding StdOptions}" SelectedItem="{Binding Std, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="EndType"/>
+            <ComboBox ItemsSource="{Binding EndTypeOptions}" SelectedItem="{Binding EndType, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+        </Grid>
+      </GroupBox>
+
+      <!-- Size -->
+      <GroupBox Header="Size" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="DN"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding DNOptions}" Text="{Binding DN, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="NPS (inch)"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding NPSOptions}" Text="{Binding NPS, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Sch"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding SchOptions}" Text="{Binding Sch, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="3">
+            <TextBlock Text="Thickness (mm)"/>
+            <TextBox Text="{Binding Thickness, Mode=TwoWay}"/>
+          </StackPanel>
+
+          <!-- Outlet (Tee/Reducer) -->
+          <Grid Grid.Row="1" Grid.ColumnSpan="4">
+            <Grid.Style>
+              <Style TargetType="Grid">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Tee">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding Category}" Value="Reducer">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Grid.Style>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+              <TextBlock Text="Outlet DN"/>
+              <ComboBox IsEditable="True" ItemsSource="{Binding DNOptions}" Text="{Binding OutletDN, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="Outlet NPS"/>
+              <ComboBox IsEditable="True" ItemsSource="{Binding NPSOptions}" Text="{Binding OutletNPS, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Text="Outlet Sch"/>
+              <ComboBox IsEditable="True" ItemsSource="{Binding SchOptions}" Text="{Binding OutletSch, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="3">
+              <TextBlock Text="Outlet Thickness"/>
+              <TextBox Text="{Binding OutletThickness, Mode=TwoWay}"/>
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </GroupBox>
+
+      <!-- Category summary (read-only to avoid duplicate editors with Step 2) -->
+      <GroupBox Header="Category" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,8">
+        <StackPanel Margin="8,4,8,0">
+          <TextBlock Text="{Binding Category}" FontWeight="SemiBold"/>
+
+          <!-- Elbow summary -->
+          <StackPanel Orientation="Horizontal">
+            <StackPanel.Style>
+              <Style TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Elbow">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </StackPanel.Style>
+            <TextBlock Text="Angle: "/>
+            <TextBlock Text="{Binding ElbowAngle}" FontWeight="SemiBold" Margin="0,0,12,0"/>
+            <TextBlock Text="Radius: "/>
+            <TextBlock Text="{Binding ElbowRadius}" FontWeight="SemiBold"/>
+          </StackPanel>
+
+          <!-- Tee summary -->
+          <StackPanel Orientation="Horizontal">
+            <StackPanel.Style>
+              <Style TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Tee">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </StackPanel.Style>
+            <TextBlock Text="Type: "/>
+            <TextBlock Text="{Binding TeeType}" FontWeight="SemiBold"/>
+          </StackPanel>
+
+          <!-- Reducer summary -->
+          <StackPanel Orientation="Horizontal">
+            <StackPanel.Style>
+              <Style TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Reducer">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </StackPanel.Style>
+            <TextBlock Text="Type: "/>
+            <TextBlock Text="{Binding ReducerType}" FontWeight="SemiBold"/>
+          </StackPanel>
+
+          <!-- Flange summary -->
+          <StackPanel Orientation="Horizontal">
+            <StackPanel.Style>
+              <Style TargetType="StackPanel">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Category}" Value="Flange">
+                    <Setter Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </StackPanel.Style>
+            <TextBlock Text="Type: "/>
+            <TextBlock Text="{Binding FlangeType}" FontWeight="SemiBold"/>
+          </StackPanel>
+        </StackPanel>
+      </GroupBox>
+
+      <!-- Other -->
+      <GroupBox Header="Other" Grid.Row="3" Grid.ColumnSpan="2">
+        <Grid Margin="8,4,8,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <StackPanel>
+            <TextBlock Text="Material"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding MaterialOptions}" Text="{Binding Material, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1">
+            <TextBlock Text="Rating"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding RatingOptions}" Text="{Binding Rating, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}">
+              <ComboBox.Style>
+                <Style TargetType="ComboBox">
+                  <Setter Property="Visibility" Value="Collapsed"/>
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Category}" Value="Flange">
+                      <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </ComboBox.Style>
+            </ComboBox>
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Desc"/>
+            <TextBox Text="{Binding Desc, Mode=TwoWay}" AcceptsReturn="True" MinHeight="40"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1">
+            <TextBlock Text="Qty"/>
+            <TextBox Text="{Binding Qty, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1" Grid.Column="1">
+            <TextBlock Text="Site"/>
+            <ComboBox IsEditable="True" ItemsSource="{Binding SiteOptions}" Text="{Binding Site, Mode=TwoWay, ValidatesOnDataErrors=True, UpdateSourceTrigger=PropertyChanged}"/>
+          </StackPanel>
+          
+          <StackPanel Grid.Row="2">
+            <TextBlock Text="LineNum"/>
+            <TextBox Text="{Binding LineNum, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Grid.Column="1">
+            <TextBlock Text="DwgNo"/>
+            <TextBox Text="{Binding DwgNo, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Grid.Column="2">
+            <TextBlock Text="NeededDate"/>
+            <DatePicker SelectedDate="{Binding NeededDate, Mode=TwoWay}"/>
+          </StackPanel>
+          <StackPanel Grid.Row="3">
+            <TextBlock Text="Requester"/>
+            <TextBox Text="{Binding Requester, Mode=TwoWay}"/>
+          </StackPanel>
+        </Grid>
+      </GroupBox>
+
+      <!-- Page-level command bar -->
+      <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+        <StackPanel.Resources>
+          <Style TargetType="Button">
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="MinHeight" Value="36"/>
+          </Style>
+        </StackPanel.Resources>
+        <Button Style="{StaticResource AppTonalButton}" Content="上一步" Command="{Binding PrevStepCommand}"/>
+        <Button Style="{StaticResource AppOutlinedButton}" Content="加入需求" Command="{Binding AddToCartCommand}"/>
+        <Button Style="{StaticResource AppFilledButton}" Content="送出需求" Command="{Binding SubmitCommand}"/>
+      </StackPanel>
+    </Grid>
+  </ScrollViewer>
+</Page>

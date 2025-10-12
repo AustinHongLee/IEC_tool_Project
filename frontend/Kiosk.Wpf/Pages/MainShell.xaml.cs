@@ -10,13 +10,13 @@ namespace Kiosk.Wpf.Pages
             InitializeComponent();
             var vm = new MainShellViewModel();
             vm.CurrentUser = user;
-            vm.NavigateFittingsRequested += () => ContentFrame.Navigate(new FittingsRequestPage());
+            vm.NavigateFittingsRequested += () => ContentFrame.Navigate(new Kiosk.Wpf.Pages.Fittings.FittingsShellPage());
             vm.NavigateMaterialRequested += () => ContentFrame.Navigate(new MaterialSearchPage());
             vm.NavigateHistoryRequested += () => ContentFrame.Navigate(new HistoryPage());
             vm.NavigateSettingsRequested += () => ContentFrame.Navigate(new SettingsPage());
             vm.LogoutRequested += () => NavigationService?.Navigate(new LoginPage());
             DataContext = vm;
-            ContentFrame.Navigate(new FittingsRequestPage());
+            ContentFrame.Navigate(new Kiosk.Wpf.Pages.Fittings.FittingsShellPage());
         }
     }
 }

@@ -1,0 +1,30 @@
+<Page x:Class="Kiosk.Wpf.Pages.Fittings.FittingsShellPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="管配件需求">
+  <Grid Margin="16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header bar -->
+    <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,8">
+      <TextBlock Text="管配件需求" FontSize="18" FontWeight="SemiBold"/>
+      <Button DockPanel.Dock="Right"
+              Style="{StaticResource AppTonalButton}"
+              Content="開啟購物車"
+              Command="{Binding OpenCartCommand}"/>
+    </DockPanel>
+
+    <!-- Step content -->
+    <Frame x:Name="StepFrame" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+
+    <!-- Simple step indicator -->
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+      <TextBlock Text="Step: " Margin="0,0,4,0"/>
+      <TextBlock Text="{Binding Step}" FontWeight="SemiBold"/>
+    </StackPanel>
+  </Grid>
+</Page>

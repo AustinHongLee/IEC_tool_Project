@@ -1,3 +1,44 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+backend/.venv/
+backend/**/*.pyc
+backend/**/__pycache__/
+backend/kiosk_backend.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# .NET / WPF
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.log
+*.nupkg
+
+# Build artifacts
+frontend/Kiosk.Wpf/bin/
+frontend/Kiosk.Wpf/obj/
+backend/.pytest_cache/
+backend/.ruff_cache/
+
+# Env / Secrets (add real secrets to user-secrets instead)
+*.env
+.env*
+
+# Coverage / Reports
+coverage*/
+*.coverage
+TestResult*/
 # .NET
 bin/
 obj/
