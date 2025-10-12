@@ -83,3 +83,13 @@ dotnet run --project .\Kiosk.Wpf\Kiosk.Wpf.csproj
 	- 用 `-BaseUrl` 或環境變數覆寫，避免改動檔案。
 	- 也可以在 Loading 畫面直接輸入 BaseUrl 並「套用並重試」。
 - 輸入框對齊：可在個別頁面覆寫 Padding 或 MinHeight，以符合視覺需求。
+
+## Fittings 畫面拆分（Step 1/2/3）
+
+- 新頁面：
+	- `Pages/Fittings/FittingsShellPage.xaml`：流程殼層（Frame 依 Step 導向）
+	- `Pages/Fittings/FittingsCategoryPage.xaml`：Step 1 類別
+	- `Pages/Fittings/FittingsTypePage.xaml`：Step 2 型式
+	- `Pages/Fittings/FittingsDetailsPage.xaml`：Step 3 明細（含唯讀型式摘要 + Other 區塊 + 底部指令列）
+- 進入方式：於 `MainShell` 左側選單點「管配件需求」，導向殼層頁。
+- 狀態共享：三個步驟共用同一個 `FittingsRequestViewModel` 實例，購物車與欄位狀態不會丟失。
