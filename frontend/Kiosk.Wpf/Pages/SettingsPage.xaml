@@ -1,0 +1,39 @@
+<Page x:Class="Kiosk.Wpf.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="設定">
+  <ScrollViewer>
+    <StackPanel Margin="20" MaxWidth="720">
+      <TextBlock Text="系統設定" FontSize="20" FontWeight="SemiBold"/>
+      <TextBlock Text="BaseUrl 與探索" Margin="0,12,0,6" FontWeight="SemiBold"/>
+      <TextBlock Text="目前 BaseUrl"/>
+      <TextBox Text="{Binding CurrentBaseUrl}" IsReadOnly="True"/>
+
+      <TextBlock Text="覆寫 BaseUrl" Margin="0,12,0,6"/>
+      <TextBox Text="{Binding OverrideBaseUrl, UpdateSourceTrigger=PropertyChanged}"/>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button Content="套用" Padding="16,6" Command="{Binding ApplyOverrideCommand}" Margin="0,0,8,0"/>
+        <Button Content="清除覆寫" Padding="16,6" Command="{Binding ClearOverrideCommand}"/>
+      </StackPanel>
+
+      <TextBlock Text="已發現的後端（近期掃描）" Margin="0,16,0,6"/>
+      <ListBox ItemsSource="{Binding DiscoveredServers}" SelectedItem="{Binding SelectedServer}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding}"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button Content="重新掃描" Padding="16,6" Command="{Binding RescanCommand}" Margin="0,0,8,0"/>
+        <Button Content="使用選取伺服器" Padding="16,6" Command="{Binding UseSelectedCommand}"/>
+      </StackPanel>
+
+      <TextBlock Text="偏好設定" Margin="0,16,0,6" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal">
+        <Button Content="清除 '上次成功 BaseUrl'" Padding="16,6" Command="{Binding ClearLastKnownCommand}" Margin="0,0,8,0"/>
+        <Button Content="開啟設定檔資料夾" Padding="16,6" Command="{Binding OpenConfigFolderCommand}"/>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</Page>

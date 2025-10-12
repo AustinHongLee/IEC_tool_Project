@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Run Frontend + Backend",
+      "configurations": ["Run Backend (uvicorn)", ".NET: Run Frontend (dotnet run)"]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Run Backend (uvicorn)",
+      "type": "debugpy",
+      "request": "launch",
+      "preLaunchTask": "python-setup-backend",
+      "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--reload"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    },
+    {
+      "name": ".NET: Run Frontend (dotnet run)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "dotnet-build-wpf",
+      "program": "${workspaceFolder}/frontend/Kiosk.Wpf/bin/Debug/net8.0-windows/Kiosk.Wpf.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

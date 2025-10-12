@@ -1,0 +1,9 @@
+{
+  // Use workspace-local virtual environment so paths are portable across machines
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend"
+  ],
+  // Ensure terminals auto-activate the workspace venv
+  "python.terminal.activateEnvironment": true
+}
